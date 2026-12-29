@@ -75,13 +75,15 @@ chapter_XX_topic/
 
 ## Getting started
 
-Create a virtual environment and install the project in development mode:
+Create the dedicated virtual environment described in [`docs/venv_setup.md`](docs/venv_setup.md):
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+mkdir -p /home/neverville/venvs
+python3 -m venv /home/neverville/venvs/mathematicalphysics
+source /home/neverville/venvs/mathematicalphysics/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -e '.[dev,animation]'
+python -m pip install -r requirements.txt
+python -m pip install pytest manim
 ```
 
 Run the test suite:

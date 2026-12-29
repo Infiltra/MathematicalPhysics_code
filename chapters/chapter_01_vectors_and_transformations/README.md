@@ -17,8 +17,8 @@ This chapter turns the first chapter of the book into small, executable demonstr
 From the project root, install the basic dependencies:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv /home/neverville/venvs/mathematicalphysics
+source /home/neverville/venvs/mathematicalphysics/bin/activate
 python -m pip install -r requirements.txt
 ```
 
