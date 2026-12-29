@@ -1,0 +1,106 @@
+# Mathematical Physics Code
+
+An executable, visual companion to *Mathematical Physics: A Modern Introduction to Its Foundations* by Sadri Hassani.
+
+The objective of this project is to study the book chapter by chapter and translate its mathematical ideas into working Python code, numerical experiments, interactive visualizations, and carefully designed mathematical animations inspired by the clarity and visual intuition of 3Blue1Brown.
+
+## Project goals
+
+- Build intuition before introducing heavy formalism.
+- Implement important definitions, theorems, operators, and algorithms in Python.
+- Animate geometric, algebraic, analytical, and physical relationships with Manim.
+- Validate numerical implementations with automated tests.
+- Keep the code reproducible, readable, and useful for self-study.
+- Connect topics across chapters instead of treating them as isolated formulas.
+
+## Book coverage
+
+The book contains 31 numbered chapters, from Chapter 0 through Chapter 30, organized into eight major parts:
+
+| Part | Topic | Chapters |
+|---|---|---|
+| 0 | Mathematical Preliminaries | 0 |
+| I | Finite-Dimensional Vector Spaces | 1–4 |
+| II | Infinite-Dimensional Vector Spaces | 5–8 |
+| III | Complex Analysis | 9–11 |
+| IV | Differential Equations | 12–15 |
+| V | Operators on Hilbert Spaces | 16–19 |
+| VI | Green’s Functions | 20–22 |
+| VII | Groups and Manifolds | 23–26 |
+| VIII | Lie Groups and Their Applications | 27–30 |
+
+## Repository layout
+
+```text
+MathematicalPhysics_code/
+├── chapters/       # Chapter-by-chapter implementations and explanations
+├── animations/     # Manim scenes and shared animation utilities
+├── notebooks/      # Exploratory notebooks and worked computational examples
+├── src/            # Reusable mathematical Python modules
+├── tests/          # Unit and numerical validation tests
+├── docs/           # Project notes, learning roadmap, and design decisions
+├── scripts/        # Reproducible setup, rendering, and validation helpers
+├── pyproject.toml  # Python project and tool configuration
+└── README.md
+```
+
+Each chapter will gradually contain:
+
+```text
+chapter_XX_topic/
+├── README.md
+├── concepts/       # Focused implementations
+├── animations/     # Chapter-specific Manim scenes
+├── notebooks/      # Exploratory material
+└── tests/          # Chapter-specific validation
+```
+
+## Technology stack
+
+- Python 3.11+
+- NumPy and SciPy for numerical work
+- SymPy for symbolic mathematics
+- Matplotlib for conventional scientific plots
+- Manim Community Edition for mathematical animations
+- Jupyter for interactive exploration
+- Pytest for verification
+
+## Development principles
+
+1. Mathematical definitions are stated clearly before implementation.
+2. Every significant numerical result should have a test or an independently checkable reference.
+3. Animations should explain structure and intuition, not merely decorate equations.
+4. Code should remain understandable to a physics or engineering student learning the topic.
+5. The book’s text and PDF will not be redistributed in this repository. Explanations, code, and visual material will be original work based on the concepts studied.
+
+## Getting started
+
+Create a virtual environment and install the project in development mode:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e '.[dev,animation]'
+```
+
+Run the test suite:
+
+```bash
+pytest
+```
+
+Render a Manim scene after the first animation is added:
+
+```bash
+manim -pql animations/example_scene.py ExampleScene
+```
+
+## Current status
+
+The repository foundation is being established. The first implementation milestone is Chapter 1: vectors, vector spaces, inner products, and linear transformations.
+
+## License
+
+The project’s original code and documentation will be released under the MIT License. The source book is copyrighted by its publisher and is not included in this repository.
+

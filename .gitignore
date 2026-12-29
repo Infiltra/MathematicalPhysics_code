@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+
+# Manim output
+media/
+
+# Local editor and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Local book source; do not publish copyrighted source material
+*.pdf
+
