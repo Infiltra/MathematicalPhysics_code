@@ -103,7 +103,7 @@ manim -pql animations/example_scene.py ExampleScene
 
 ## Current status
 
-The repository foundation is being established. The first implementation milestone is Chapter 1: vectors, vector spaces, inner products, and linear transformations.
+Chapters 1-4 are now implemented as the first computational foundation: vectors and transformations, operator algebra, matrix representations, and spectral decomposition.
 
 ## License
 

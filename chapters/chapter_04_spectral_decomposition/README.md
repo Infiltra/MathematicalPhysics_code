@@ -1,6 +1,22 @@
 # Chapter 4: Spectral Decomposition
 
-Status: planned
+This chapter makes eigenvalues and eigenvectors visual and computational. The main example uses real symmetric matrices, where the spectral theorem gives an orthonormal eigenbasis.
 
-This chapter will contain original explanations, Python implementations, visualizations, Manim animations, exploratory notebooks, and automated tests for the concepts introduced in the corresponding chapter of the book.
+## Concepts
+
+- Eigenvalues and eigenvectors
+- Spectral decomposition of a symmetric matrix
+- Functions of an operator through its eigenvalues
+- Polar decomposition from the singular-value decomposition
+
+```bash
+python chapters/chapter_04_spectral_decomposition/concepts/01_eigenvalues.py
+python chapters/chapter_04_spectral_decomposition/concepts/02_spectral_decomposition.py
+python chapters/chapter_04_spectral_decomposition/concepts/03_functions_of_operators.py
+python chapters/chapter_04_spectral_decomposition/concepts/04_polar_decomposition.py
+```
+
+```bash
+manim -pql chapters/chapter_04_spectral_decomposition/animations/eigenvectors.py Eigenvectors
+```
 

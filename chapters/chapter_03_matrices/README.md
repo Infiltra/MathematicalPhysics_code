@@ -1,6 +1,24 @@
-# Chapter 3: Matrices
+# Chapter 3: Matrices - Operator Representations
 
-Status: planned
+Matrices are introduced here as coordinate representations of operators. The examples focus on operations, orthonormal bases, basis changes, determinants, and trace.
 
-This chapter will contain original explanations, Python implementations, visualizations, Manim animations, exploratory notebooks, and automated tests for the concepts introduced in the corresponding chapter of the book.
+## Concepts
+
+- Matrix multiplication and solving a linear system
+- Gram-Schmidt orthonormalization
+- Coordinates and change of basis
+- Determinant as an oriented area scale factor
+- Trace and similarity invariance
+
+```bash
+python chapters/chapter_03_matrices/concepts/01_matrix_operations.py
+python chapters/chapter_03_matrices/concepts/02_orthonormal_basis.py
+python chapters/chapter_03_matrices/concepts/03_change_of_basis.py
+python chapters/chapter_03_matrices/concepts/04_determinant_area.py
+python chapters/chapter_03_matrices/concepts/05_trace_similarity.py
+```
+
+```bash
+manim -pql chapters/chapter_03_matrices/animations/determinant_area.py DeterminantArea
+```
 
