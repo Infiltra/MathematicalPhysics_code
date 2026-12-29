@@ -78,6 +78,9 @@ chapter_XX_topic/
 Create the dedicated virtual environment described in [`docs/venv_setup.md`](docs/venv_setup.md):
 
 ```bash
+sudo apt update
+sudo apt install -y build-essential python3-dev pkg-config libcairo2-dev libpango1.0-dev
+
 mkdir -p /home/neverville/venvs
 python3 -m venv /home/neverville/venvs/mathematicalphysics
 source /home/neverville/venvs/mathematicalphysics/bin/activate

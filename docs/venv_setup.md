@@ -6,6 +6,24 @@ This project uses a dedicated virtual environment outside the repository:
 /home/neverville/venvs/mathematicalphysics
 ```
 
+The virtual environment is intentionally local and is not committed to GitHub. The repository contains the reproducible setup instructions instead.
+
+## Linux system dependencies
+
+Manim builds native components such as `manimpango`, so install these packages once on Debian-based systems such as Linux Mint or LMDE:
+
+```bash
+sudo apt update
+sudo apt install -y \
+    build-essential \
+    python3-dev \
+    pkg-config \
+    libcairo2-dev \
+    libpango1.0-dev
+```
+
+`libpango1.0-dev` provides the `pangocairo` development files required when `manimpango` is built.
+
 ## Create it once
 
 ```bash

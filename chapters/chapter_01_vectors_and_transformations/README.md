@@ -17,6 +17,9 @@ This chapter turns the first chapter of the book into small, executable demonstr
 From the project root, install the basic dependencies:
 
 ```bash
+sudo apt update
+sudo apt install -y build-essential python3-dev pkg-config libcairo2-dev libpango1.0-dev
+
 python3 -m venv /home/neverville/venvs/mathematicalphysics
 source /home/neverville/venvs/mathematicalphysics/bin/activate
 python -m pip install -r requirements.txt
