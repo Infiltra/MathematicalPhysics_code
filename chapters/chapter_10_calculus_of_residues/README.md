@@ -9,3 +9,5 @@ python chapters/chapter_10_calculus_of_residues/concepts/03_real_integral.py
 manim -pql chapters/chapter_10_calculus_of_residues/animations/residue_contour.py ResidueContour
 ```
 
+The other concept animations are `residue_poles.py` and `real_integral.py`, with scene names `ResiduePoles` and `RealIntegral`.
+

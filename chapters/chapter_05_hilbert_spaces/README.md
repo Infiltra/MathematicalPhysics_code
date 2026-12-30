@@ -9,3 +9,5 @@ python chapters/chapter_05_hilbert_spaces/concepts/03_function_approximation.py
 manim -pql chapters/chapter_05_hilbert_spaces/animations/function_approximation.py FunctionApproximation
 ```
 
+The other concept animations are `sequence_convergence.py` and `l2_inner_product.py`, with scene names `SequenceConvergence` and `L2InnerProduct`.
+

@@ -70,8 +70,10 @@ chapter_XX_topic/
 1. Mathematical definitions are stated clearly before implementation.
 2. Every significant numerical result should have a test or an independently checkable reference.
 3. Animations should explain structure and intuition, not merely decorate equations.
-4. Code should remain understandable to a physics or engineering student learning the topic.
-5. The book’s text and PDF will not be redistributed in this repository. Explanations, code, and visual material will be original work based on the concepts studied.
+4. Every concept implementation must have a matching dedicated Manim animation entry point.
+5. A concept is not complete until its code, animation, documentation, and validation test are present.
+6. Code should remain understandable to a physics or engineering student learning the topic.
+7. The book’s text and PDF will not be redistributed in this repository. Explanations, code, and visual material will be original work based on the concepts studied.
 
 ## Getting started
 

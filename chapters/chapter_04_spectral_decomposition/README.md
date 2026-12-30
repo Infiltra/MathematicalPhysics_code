@@ -20,3 +20,5 @@ python chapters/chapter_04_spectral_decomposition/concepts/04_polar_decompositio
 manim -pql chapters/chapter_04_spectral_decomposition/animations/eigenvectors.py Eigenvectors
 ```
 
+The other concept animations are `spectral_decomposition.py`, `functions_of_operators.py`, and `polar_decomposition.py`, with scene names `SpectralDecomposition`, `FunctionsOfOperators`, and `PolarDecomposition`.
+

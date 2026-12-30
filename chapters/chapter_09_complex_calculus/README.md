@@ -9,3 +9,5 @@ python chapters/chapter_09_complex_calculus/concepts/03_taylor_series.py
 manim -pql chapters/chapter_09_complex_calculus/animations/complex_map.py ComplexMap
 ```
 
+The other concept animations are `cauchy_riemann.py` and `taylor_series.py`, with scene names `CauchyRiemann` and `TaylorSeries`.
+

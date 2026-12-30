@@ -9,3 +9,5 @@ python chapters/chapter_07_orthogonal_polynomials/concepts/03_legendre_expansion
 manim -pql chapters/chapter_07_orthogonal_polynomials/animations/legendre_polynomials.py LegendrePolynomials
 ```
 
+The other concept animations are `legendre_orthogonality.py` and `legendre_expansion.py`, with scene names `LegendreOrthogonality` and `LegendreExpansion`.
+

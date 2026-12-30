@@ -61,6 +61,17 @@ manim -pql chapters/chapter_01_vectors_and_transformations/animations/linear_tra
 
 Use `-pm` or `-pqh` instead of `-pql` for higher-quality output.
 
+All concept animations:
+
+```bash
+manim -pql chapters/chapter_01_vectors_and_transformations/animations/vector_addition.py VectorAddition
+manim -pql chapters/chapter_01_vectors_and_transformations/animations/linear_transformations.py LinearTransformations
+manim -pql chapters/chapter_01_vectors_and_transformations/animations/independence_and_basis.py IndependenceAndBasis
+manim -pql chapters/chapter_01_vectors_and_transformations/animations/inner_product_projection.py InnerProductProjection
+manim -pql chapters/chapter_01_vectors_and_transformations/animations/kernel_and_range.py KernelAndRange
+manim -pql chapters/chapter_01_vectors_and_transformations/animations/matrix_commutator.py MatrixCommutator
+```
+
 ## Learning order
 
 Run the scripts in numerical order. The first four establish the geometry of vectors and inner products. The matrix transformation and kernel/range examples then show how the same ideas become useful tools for studying linear maps.

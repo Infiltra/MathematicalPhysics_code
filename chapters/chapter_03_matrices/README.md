@@ -22,3 +22,5 @@ python chapters/chapter_03_matrices/concepts/05_trace_similarity.py
 manim -pql chapters/chapter_03_matrices/animations/determinant_area.py DeterminantArea
 ```
 
+The other concept animations are `matrix_operations.py`, `orthonormal_basis.py`, `change_of_basis.py`, and `trace_similarity.py`, with scene names `MatrixOperations`, `OrthonormalBasis`, `ChangeOfBasis`, and `TraceSimilarity`.
+

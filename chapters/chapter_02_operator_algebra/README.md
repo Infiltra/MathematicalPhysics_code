@@ -26,3 +26,5 @@ Render the animation:
 manim -pql chapters/chapter_02_operator_algebra/animations/operator_composition.py OperatorComposition
 ```
 
+The remaining concept animations are `operator_polynomials.py`, `hermitian_unitary.py`, `projection_operators.py`, and `numerical_iteration.py`, with scene names `OperatorPolynomials`, `HermitianUnitary`, `ProjectionOperators`, and `NumericalIteration`.
+

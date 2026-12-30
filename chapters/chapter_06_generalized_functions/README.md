@@ -9,3 +9,5 @@ python chapters/chapter_06_generalized_functions/concepts/03_distributional_deri
 manim -pql chapters/chapter_06_generalized_functions/animations/delta_sequence.py DeltaSequence
 ```
 
+The other concept animations are `continuous_index.py` and `distributional_derivative.py`, with scene names `ContinuousIndex` and `DistributionalDerivative`.
+
