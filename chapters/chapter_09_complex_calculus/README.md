@@ -1,6 +1,11 @@
 # Chapter 9: Complex Calculus
 
-Status: planned
+The scripts use complex numbers directly to explore analytic functions, conformal maps, and Taylor series.
 
-This chapter will contain original explanations, Python implementations, visualizations, Manim animations, exploratory notebooks, and automated tests for the concepts introduced in the corresponding chapter of the book.
+```bash
+python chapters/chapter_09_complex_calculus/concepts/01_complex_maps.py
+python chapters/chapter_09_complex_calculus/concepts/02_cauchy_riemann.py
+python chapters/chapter_09_complex_calculus/concepts/03_taylor_series.py
+manim -pql chapters/chapter_09_complex_calculus/animations/complex_map.py ComplexMap
+```
 

@@ -103,7 +103,7 @@ manim -pql animations/example_scene.py ExampleScene
 
 ## Current status
 
-Chapters 1-4 are now implemented as the first computational foundation: vectors and transformations, operator algebra, matrix representations, and spectral decomposition.
+Chapters 1-10 are now implemented as the first computational foundation: vectors and transformations, operator algebra, matrix representations, spectral decomposition, Hilbert spaces, generalized functions, orthogonal polynomials, Fourier analysis, complex calculus, and residues.
 
 ## License
 

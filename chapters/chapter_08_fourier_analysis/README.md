@@ -1,6 +1,11 @@
 # Chapter 8: Fourier Analysis
 
-Status: planned
+These examples show a periodic function as a sum of harmonics and connect Fourier coefficients with the discrete Fourier transform.
 
-This chapter will contain original explanations, Python implementations, visualizations, Manim animations, exploratory notebooks, and automated tests for the concepts introduced in the corresponding chapter of the book.
+```bash
+python chapters/chapter_08_fourier_analysis/concepts/01_fourier_series.py
+python chapters/chapter_08_fourier_analysis/concepts/02_fourier_coefficients.py
+python chapters/chapter_08_fourier_analysis/concepts/03_fourier_transform.py
+manim -pql chapters/chapter_08_fourier_analysis/animations/fourier_series.py FourierSeries
+```
 

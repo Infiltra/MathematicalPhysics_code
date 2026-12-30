@@ -1,6 +1,11 @@
 # Chapter 6: Generalized Functions
 
-Status: planned
+These demonstrations introduce continuous labels, the Dirac delta as a limiting sequence, and distributional differentiation.
 
-This chapter will contain original explanations, Python implementations, visualizations, Manim animations, exploratory notebooks, and automated tests for the concepts introduced in the corresponding chapter of the book.
+```bash
+python chapters/chapter_06_generalized_functions/concepts/01_continuous_index.py
+python chapters/chapter_06_generalized_functions/concepts/02_delta_sequence.py
+python chapters/chapter_06_generalized_functions/concepts/03_distributional_derivative.py
+manim -pql chapters/chapter_06_generalized_functions/animations/delta_sequence.py DeltaSequence
+```
 

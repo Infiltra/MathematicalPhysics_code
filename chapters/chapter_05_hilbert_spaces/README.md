@@ -1,6 +1,11 @@
 # Chapter 5: Hilbert Spaces
 
-Status: planned
+Hilbert spaces extend inner-product geometry to spaces of sequences and functions. These examples focus on convergence and square-integrable functions.
 
-This chapter will contain original explanations, Python implementations, visualizations, Manim animations, exploratory notebooks, and automated tests for the concepts introduced in the corresponding chapter of the book.
+```bash
+python chapters/chapter_05_hilbert_spaces/concepts/01_sequence_convergence.py
+python chapters/chapter_05_hilbert_spaces/concepts/02_l2_inner_product.py
+python chapters/chapter_05_hilbert_spaces/concepts/03_function_approximation.py
+manim -pql chapters/chapter_05_hilbert_spaces/animations/function_approximation.py FunctionApproximation
+```
 

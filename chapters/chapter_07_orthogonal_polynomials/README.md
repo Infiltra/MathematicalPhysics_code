@@ -1,6 +1,11 @@
 # Chapter 7: Classical Orthogonal Polynomials
 
-Status: planned
+The scripts build Legendre polynomials from recurrence relations, verify orthogonality, and approximate a function with a Legendre expansion.
 
-This chapter will contain original explanations, Python implementations, visualizations, Manim animations, exploratory notebooks, and automated tests for the concepts introduced in the corresponding chapter of the book.
+```bash
+python chapters/chapter_07_orthogonal_polynomials/concepts/01_legendre_recurrence.py
+python chapters/chapter_07_orthogonal_polynomials/concepts/02_legendre_orthogonality.py
+python chapters/chapter_07_orthogonal_polynomials/concepts/03_legendre_expansion.py
+manim -pql chapters/chapter_07_orthogonal_polynomials/animations/legendre_polynomials.py LegendrePolynomials
+```
 

@@ -1,6 +1,11 @@
 # Chapter 10: Calculus of Residues
 
-Status: planned
+These examples calculate residues from Laurent coefficients and use the residue theorem to evaluate a contour integral.
 
-This chapter will contain original explanations, Python implementations, visualizations, Manim animations, exploratory notebooks, and automated tests for the concepts introduced in the corresponding chapter of the book.
+```bash
+python chapters/chapter_10_calculus_of_residues/concepts/01_residue_poles.py
+python chapters/chapter_10_calculus_of_residues/concepts/02_contour_integral.py
+python chapters/chapter_10_calculus_of_residues/concepts/03_real_integral.py
+manim -pql chapters/chapter_10_calculus_of_residues/animations/residue_contour.py ResidueContour
+```
 
