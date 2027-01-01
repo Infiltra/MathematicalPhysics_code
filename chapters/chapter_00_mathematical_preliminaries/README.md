@@ -1,5 +1,9 @@
 # Chapter 0: Mathematical Preliminaries
 
+## Source acknowledgement
+
+This chapter is an independent educational implementation inspired by the corresponding concepts in Sadri Hassani, *Mathematical Physics: A Modern Introduction to Its Foundations* (Springer, 1999). The explanations, Python code, numerical experiments, and animations in this repository are original project material. The book's text and PDF are not reproduced or redistributed here. Please cite both the book and this repository when using this chapter in academic or educational work.
+
 Chapter 0 introduces the foundations used throughout the book. Each concept has a standalone Python implementation and a dedicated Manim scene.
 
 - Sets: python chapters/chapter_00_mathematical_preliminaries/concepts/01_sets.py; manim -pql chapters/chapter_00_mathematical_preliminaries/animations/01_sets.py Sets

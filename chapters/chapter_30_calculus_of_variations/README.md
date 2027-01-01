@@ -1,5 +1,9 @@
 # Chapter 30: Calculus of Variations, Symmetries, and Conservation Laws
 
+## Source acknowledgement
+
+This chapter is an independent educational implementation inspired by the corresponding concepts in Sadri Hassani, *Mathematical Physics: A Modern Introduction to Its Foundations* (Springer, 1999). The explanations, Python code, numerical experiments, and animations in this repository are original project material. The book's text and PDF are not reproduced or redistributed here. Please cite both the book and this repository when using this chapter in academic or educational work.
+
 Every concept has a standalone Python script and a dedicated Manim scene.
 
 ## Concepts and animations
