@@ -3,7 +3,7 @@
 This project uses a dedicated virtual environment outside the repository:
 
 ```text
-/home/neverville/venvs/mathematicalphysics
+~/venvs/mathematicalphysics
 ```
 
 The virtual environment is intentionally local and is not committed to GitHub. The repository contains the reproducible setup instructions instead.
@@ -27,11 +27,11 @@ sudo apt install -y \
 ## Create it once
 
 ```bash
-mkdir -p /home/neverville/venvs
-python3 -m venv /home/neverville/venvs/mathematicalphysics
-source /home/neverville/venvs/mathematicalphysics/bin/activate
+mkdir -p ~/venvs
+python3 -m venv ~/venvs/mathematicalphysics
+source ~/venvs/mathematicalphysics/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -r /home/neverville/MathematicalPhysics/requirements.txt
+python -m pip install -r requirements.txt
 python -m pip install pytest
 ```
 
@@ -46,8 +46,8 @@ python -m pip install manim
 Every new terminal session needs activation:
 
 ```bash
-source /home/neverville/venvs/mathematicalphysics/bin/activate
-cd /home/neverville/MathematicalPhysics
+source ~/venvs/mathematicalphysics/bin/activate
+# Run this from the repository root.
 ```
 
 Check that the correct interpreter is active:
@@ -57,7 +57,7 @@ which python
 python --version
 ```
 
-The first command should print a path inside `/home/neverville/venvs/mathematicalphysics/`.
+The first command should print a path inside `~/venvs/mathematicalphysics/`.
 
 ## Run Chapter 1 checks
 
@@ -77,10 +77,10 @@ manim -pql chapters/chapter_01_vectors_and_transformations/animations/vector_add
 If the environment becomes damaged, remove only this project environment and recreate it:
 
 ```bash
-rm -rf /home/neverville/venvs/mathematicalphysics
-python3 -m venv /home/neverville/venvs/mathematicalphysics
-source /home/neverville/venvs/mathematicalphysics/bin/activate
-python -m pip install -r /home/neverville/MathematicalPhysics/requirements.txt
+rm -rf ~/venvs/mathematicalphysics
+python3 -m venv ~/venvs/mathematicalphysics
+source ~/venvs/mathematicalphysics/bin/activate
+python -m pip install -r requirements.txt
 python -m pip install pytest manim
 ```
 

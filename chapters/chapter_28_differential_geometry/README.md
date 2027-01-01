@@ -1,6 +1,15 @@
 # Chapter 28: Differential Geometry
 
-Status: planned
+Every concept has a standalone Python script and a dedicated Manim scene.
 
-This chapter will contain original explanations, Python implementations, visualizations, Manim animations, exploratory notebooks, and automated tests for the concepts introduced in the corresponding chapter of the book.
+## Concepts and animations
+
+- Vector fields and curvature: python chapters/chapter_28_differential_geometry/concepts/01_vector_fields_curvature.py; manim -pql chapters/chapter_28_differential_geometry/animations/01_vector_fields_curvature.py VectorFieldsCurvature
+- Riemannian manifolds: python chapters/chapter_28_differential_geometry/concepts/02_riemannian_manifolds.py; manim -pql chapters/chapter_28_differential_geometry/animations/02_riemannian_manifolds.py RiemannianManifolds
+- Covariant derivative and geodesics: python chapters/chapter_28_differential_geometry/concepts/03_covariant_geodesics.py; manim -pql chapters/chapter_28_differential_geometry/animations/03_covariant_geodesics.py CovariantGeodesics
+- Isometries and Killing fields: python chapters/chapter_28_differential_geometry/concepts/04_isometries_killing.py; manim -pql chapters/chapter_28_differential_geometry/animations/04_isometries_killing.py IsometriesKilling
+- Geodesic deviation and curvature: python chapters/chapter_28_differential_geometry/concepts/05_geodesic_deviation.py; manim -pql chapters/chapter_28_differential_geometry/animations/05_geodesic_deviation.py GeodesicDeviation
+- General relativity: python chapters/chapter_28_differential_geometry/concepts/06_general_relativity.py; manim -pql chapters/chapter_28_differential_geometry/animations/06_general_relativity.py GeneralRelativity
+
+Run tests with: pytest chapters/chapter_28_differential_geometry/tests -q
 

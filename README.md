@@ -32,7 +32,7 @@ The book contains 31 numbered chapters, from Chapter 0 through Chapter 30, organ
 ## Repository layout
 
 ```text
-MathematicalPhysics_code/
+MathematicalPhysics/
 ├── chapters/       # Chapter-by-chapter implementations and explanations
 ├── animations/     # Manim scenes and shared animation utilities
 ├── notebooks/      # Exploratory notebooks and worked computational examples
@@ -83,9 +83,9 @@ Create the dedicated virtual environment described in [`docs/venv_setup.md`](doc
 sudo apt update
 sudo apt install -y build-essential python3-dev pkg-config libcairo2-dev libpango1.0-dev
 
-mkdir -p /home/neverville/venvs
-python3 -m venv /home/neverville/venvs/mathematicalphysics
-source /home/neverville/venvs/mathematicalphysics/bin/activate
+mkdir -p ~/venvs
+python3 -m venv ~/venvs/mathematicalphysics
+source ~/venvs/mathematicalphysics/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python -m pip install pytest manim
@@ -105,7 +105,7 @@ manim -pql animations/example_scene.py ExampleScene
 
 ## Current status
 
-Chapters 1-20 are now implemented as the first computational foundation: vectors and transformations, operator algebra, matrix representations, spectral decomposition, Hilbert spaces, generalized functions, orthogonal polynomials, Fourier analysis, complex analysis, differential equations, operator theory, integral equations, Sturm-Liouville systems, and Green's functions.
+Chapters 0-30 are now represented as an executable computational companion: mathematical preliminaries, vectors and transformations, analysis, differential equations, operators, Green's functions, groups, tensors, geometry, Lie theory, and variational mechanics.
 
 ## License
 

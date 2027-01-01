@@ -1,6 +1,14 @@
 # Chapter 22: Multidimensional Green's Functions: Applications
 
-Status: planned
+Every concept has a standalone Python script and a dedicated Manim scene.
 
-This chapter will contain original explanations, Python implementations, visualizations, Manim animations, exploratory notebooks, and automated tests for the concepts introduced in the corresponding chapter of the book.
+## Concepts and animations
+
+- Elliptic equations: python chapters/chapter_22_multidimensional_green_functions_applications/concepts/01_elliptic_equations.py; manim -pql chapters/chapter_22_multidimensional_green_functions_applications/animations/01_elliptic_equations.py EllipticEquations
+- Parabolic equations: python chapters/chapter_22_multidimensional_green_functions_applications/concepts/02_parabolic_equations.py; manim -pql chapters/chapter_22_multidimensional_green_functions_applications/animations/02_parabolic_equations.py ParabolicEquations
+- Hyperbolic equations: python chapters/chapter_22_multidimensional_green_functions_applications/concepts/03_hyperbolic_equations.py; manim -pql chapters/chapter_22_multidimensional_green_functions_applications/animations/03_hyperbolic_equations.py HyperbolicEquations
+- Fourier transform technique: python chapters/chapter_22_multidimensional_green_functions_applications/concepts/04_fourier_transform_technique.py; manim -pql chapters/chapter_22_multidimensional_green_functions_applications/animations/04_fourier_transform_technique.py FourierTransformTechnique
+- Eigenfunction expansion: python chapters/chapter_22_multidimensional_green_functions_applications/concepts/05_eigenfunction_expansion.py; manim -pql chapters/chapter_22_multidimensional_green_functions_applications/animations/05_eigenfunction_expansion.py EigenfunctionExpansion
+
+Run tests with: pytest chapters/chapter_22_multidimensional_green_functions_applications/tests -q
 

@@ -20,8 +20,8 @@ From the project root, install the basic dependencies:
 sudo apt update
 sudo apt install -y build-essential python3-dev pkg-config libcairo2-dev libpango1.0-dev
 
-python3 -m venv /home/neverville/venvs/mathematicalphysics
-source /home/neverville/venvs/mathematicalphysics/bin/activate
+python3 -m venv ~/venvs/mathematicalphysics
+source ~/venvs/mathematicalphysics/bin/activate
 python -m pip install -r requirements.txt
 ```
 
