@@ -1,16 +1,11 @@
-"""Executable demonstration: Representations of compact Lie groups."""
-
+"""Unitary representation of a compact rotation group."""
 import numpy as np
 
-
 def main():
-    print("Representations of compact Lie groups")
-    print("U dagger U=I")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    angle = 0.9
+    unitary = np.diag([np.exp(1j * angle), np.exp(-1j * angle)])
+    print("U dagger U-I residual:", np.linalg.norm(unitary.conj().T @ unitary - np.eye(2)))
+    print("Character:", np.trace(unitary))
 
 if __name__ == "__main__":
     main()
-

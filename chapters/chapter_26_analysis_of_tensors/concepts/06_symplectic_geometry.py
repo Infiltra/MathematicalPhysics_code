@@ -1,16 +1,13 @@
-"""Executable demonstration: Symplectic geometry."""
-
+"""Hamiltonian flow preserves the canonical symplectic form."""
 import numpy as np
 
+def oscillator_flow(time, frequency=1.0):
+    return np.array([[np.cos(frequency * time), np.sin(frequency * time)], [-np.sin(frequency * time), np.cos(frequency * time)]])
 
 def main():
-    print("Symplectic geometry")
-    print("d omega=0")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    omega = np.array([[0.0, 1.0], [-1.0, 0.0]])
+    flow = oscillator_flow(0.7)
+    print("Symplectic preservation residual:", np.linalg.norm(flow.T @ omega @ flow - omega))
 
 if __name__ == "__main__":
     main()
-

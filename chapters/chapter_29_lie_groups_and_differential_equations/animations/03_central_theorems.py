@@ -1,11 +1,6 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
-
+from manim import Create, Dot, Scene, Text
 class CentralTheorems(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Central theorems").scale(0.48).to_edge([0, 1, 0])
-        equation = Text("invariant solutions").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        dots = [Dot([-2 + i * 1.3, 0, 0], color='#ff0000') for i in range(4)]
+        self.play(*[Create(dot) for dot in dots], Create(Text("group averaging produces an invariant").scale(0.45).to_edge([0, 1, 0])))
         self.wait(2)
-

@@ -1,11 +1,6 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
-
+from manim import Arrow, BLUE, Create, Scene, Text
 class GeneralRelativity(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("General theory of relativity").scale(0.48).to_edge([0, 1, 0])
-        equation = Text("G_mu nu=8 pi T_mu nu").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        arrows = [Arrow([-3 + i * 1.5, -1, 0], [-3 + i * 1.5, 1, 0], color=BLUE) for i in range(5)]
+        self.play(*[Create(arrow) for arrow in arrows], Create(Text("matter curves spacetime").scale(0.5).to_edge([0, 1, 0])))
         self.wait(2)
-

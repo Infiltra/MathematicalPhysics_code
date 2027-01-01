@@ -1,16 +1,14 @@
-"""Executable demonstration: Symmetry groups of differential equations."""
-
+"""Translation symmetry of the autonomous ODE y'=y."""
 import numpy as np
 
+def solution(time, shift=0.0):
+    return np.exp(time + shift)
 
 def main():
-    print("Symmetry groups of differential equations")
-    print("X^(n)F=0")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    t = np.linspace(0, 1, 100)
+    residual = np.gradient(solution(t, 0.4), t) - solution(t, 0.4)
+    print("ODE symmetry residual:", np.max(abs(residual[2:-2])))
+    print("Time translation changes the integration constant only.")
 
 if __name__ == "__main__":
     main()
-

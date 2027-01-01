@@ -1,16 +1,13 @@
-"""Executable demonstration: Geodesic deviation and curvature."""
-
+"""Geodesic deviation on a sphere produces harmonic separation."""
 import numpy as np
 
+def separation(time, curvature=1.0):
+    return np.cos(np.sqrt(curvature) * time)
 
 def main():
-    print("Geodesic deviation and curvature")
-    print("D2 xi/ds2=R")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    times = np.linspace(0, np.pi, 1000)
+    print("Initial/final separation:", separation(times[0]), separation(times[-1]))
+    print("Positive curvature focuses nearby geodesics.")
 
 if __name__ == "__main__":
     main()
-

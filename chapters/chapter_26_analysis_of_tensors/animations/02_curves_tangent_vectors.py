@@ -1,11 +1,9 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
-
+import numpy as np
+from manim import Axes, BLUE, Create, Arrow, Scene, Text
 class CurvesTangentVectors(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Curves and tangent vectors").scale(0.48).to_edge([0, 1, 0])
-        equation = Text("gamma dot").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        axes = Axes(x_range=[-1.5, 1.5], y_range=[-1.5, 1.5], x_length=5, y_length=5)
+        curve = axes.plot_parametric_curve(lambda t: [np.cos(t), np.sin(t)], t_range=[0, 2 * np.pi], color=BLUE)
+        tangent = Arrow(axes.c2p(1, 0), axes.c2p(1, 1), color='#ff0000')
+        self.play(Create(axes), Create(curve), Create(tangent), Create(Text("tangent vector gamma dot").scale(0.45).to_edge([0, 1, 0])))
         self.wait(2)
-

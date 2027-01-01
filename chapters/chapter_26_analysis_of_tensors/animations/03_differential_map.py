@@ -1,11 +1,6 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
-
+from manim import Arrow, BLUE, Create, Scene, Text
 class DifferentialMap(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Differential of a map").scale(0.48).to_edge([0, 1, 0])
-        equation = Text("df_p").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        arrow = Arrow([-2, -1, 0], [2, 1, 0], color=BLUE)
+        self.play(Create(arrow), Create(Text("dFₚ maps tangent vectors linearly").scale(0.48).to_edge([0, 1, 0])))
         self.wait(2)
-

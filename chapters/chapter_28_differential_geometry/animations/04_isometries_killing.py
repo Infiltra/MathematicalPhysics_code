@@ -1,11 +1,8 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
-
+from manim import Circle, Create, Dot, Rotate, Scene, Text
 class IsometriesKilling(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Isometries and Killing vector fields").scale(0.48).to_edge([0, 1, 0])
-        equation = Text("L_X g=0").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        circle = Circle(radius=1.5)
+        point = Dot([1.5, 0, 0], color='#ff0000')
+        self.play(Create(circle), Create(point), Create(Text("Killing flow preserves the metric").scale(0.45).to_edge([0, 1, 0])))
+        self.play(Rotate(point, angle=1.5))
         self.wait(2)
-

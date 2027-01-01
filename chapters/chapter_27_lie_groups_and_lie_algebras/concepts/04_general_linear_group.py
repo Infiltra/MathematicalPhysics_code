@@ -1,16 +1,11 @@
-"""Executable demonstration: Representation of the general linear group."""
-
+"""The general linear group consists of invertible matrices."""
 import numpy as np
 
-
 def main():
-    print("Representation of the general linear group")
-    print("GL(n)")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    matrix = np.array([[2., 1.], [1., 1.]])
+    inverse = np.linalg.inv(matrix)
+    print("det(A)=", np.linalg.det(matrix))
+    print("A A^-1-I residual:", np.linalg.norm(matrix @ inverse - np.eye(2)))
 
 if __name__ == "__main__":
     main()
-

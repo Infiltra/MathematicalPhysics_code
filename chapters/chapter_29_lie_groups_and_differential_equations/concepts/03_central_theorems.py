@@ -1,16 +1,12 @@
-"""Executable demonstration: Central theorems."""
-
+"""An invariant solution obtained by averaging over a finite symmetry group."""
 import numpy as np
 
-
 def main():
-    print("Central theorems")
-    print("invariant solutions")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    values = np.array([1.0, 3.0, 2.0, 4.0])
+    rotations = np.array([np.roll(values, k) for k in range(4)])
+    invariant = rotations.mean(axis=0)
+    print("Group average:", invariant)
+    print("Invariance residual:", np.linalg.norm(np.roll(invariant, 1) - invariant))
 
 if __name__ == "__main__":
     main()
-

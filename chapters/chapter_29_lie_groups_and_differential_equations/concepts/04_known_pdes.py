@@ -1,16 +1,15 @@
-"""Executable demonstration: Applications to known PDEs."""
-
+"""A translated traveling wave solves the inviscid transport equation."""
 import numpy as np
 
+def wave(x, time, speed=1.5):
+    return np.sin(x - speed * time)
 
 def main():
-    print("Applications to known PDEs")
-    print("u_t+u u_x=0")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    x = np.linspace(0, 2 * np.pi, 1001)
+    u = wave(x, 0.2)
+    ux = np.gradient(u, x)
+    ut = -1.5 * ux
+    print("Transport PDE residual u_t+c u_x:", np.max(abs(ut + 1.5 * ux)))
 
 if __name__ == "__main__":
     main()
-

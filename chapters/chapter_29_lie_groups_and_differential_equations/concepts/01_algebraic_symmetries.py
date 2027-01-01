@@ -1,16 +1,11 @@
-"""Executable demonstration: Symmetries of algebraic equations."""
-
-import numpy as np
-
+"""Scaling symmetry of the algebraic equation xy=1."""
+def scale_solution(x, parameter):
+    return parameter * x, 1 / (parameter * x)
 
 def main():
-    print("Symmetries of algebraic equations")
-    print("F(x)=0")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    x, y = scale_solution(2.0, 3.0)
+    print("Scaled solution:", (x, y))
+    print("Invariant xy:", x * y)
 
 if __name__ == "__main__":
     main()
-

@@ -1,11 +1,6 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
-
+from manim import Arrow, BLUE, Create, Scene, Text
 class TensorFields(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Tensor fields on manifolds").scale(0.48).to_edge([0, 1, 0])
-        equation = Text("T_p M").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        arrows = [Arrow([-2 + i, -1, 0], [-2 + i, 1, 0], color=BLUE) for i in range(5)]
+        self.play(*[Create(arrow) for arrow in arrows], Create(Text("a tensor assigns data at every point").scale(0.45).to_edge([0, 1, 0])))
         self.wait(2)
-

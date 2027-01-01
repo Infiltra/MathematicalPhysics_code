@@ -1,16 +1,13 @@
-"""Executable demonstration: General theory of relativity."""
-
+"""Weak-field metric perturbation: gravitational redshift scale."""
 import numpy as np
 
+def weak_field_metric(potential, c=1.0):
+    return -(1 + 2 * potential / c**2)
 
 def main():
-    print("General theory of relativity")
-    print("G_mu nu=8 pi T_mu nu")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    potentials = np.array([0.0, -1e-6, -2e-6])
+    print("g_00 in weak field:", weak_field_metric(potentials))
+    print("Einstein equation relates curvature to stress-energy.")
 
 if __name__ == "__main__":
     main()
-

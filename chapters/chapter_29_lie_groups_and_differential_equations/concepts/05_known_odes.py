@@ -1,16 +1,13 @@
-"""Executable demonstration: Applications to ODEs."""
-
+"""One-parameter flow of the autonomous ODE y'=y."""
 import numpy as np
 
+def flow(initial, time):
+    return initial * np.exp(time)
 
 def main():
-    print("Applications to ODEs")
-    print("y'=f(y)")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    composition_error = abs(flow(flow(2.0, 0.3), 0.7) - flow(2.0, 1.0))
+    print("Flow composition error:", composition_error)
+    print("The flow parameter forms the additive group of time translations.")
 
 if __name__ == "__main__":
     main()
-
