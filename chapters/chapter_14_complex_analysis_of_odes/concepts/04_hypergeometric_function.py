@@ -1,15 +1,18 @@
-"""Executable demonstration: Hypergeometric function."""
-
+"""Compute 2F1 from its defining power series."""
 import math
-import numpy as np
 
+def hypergeometric_2f1(a: float, b: float, c: float, z: float, terms: int = 40) -> float:
+    value, coefficient = 0.0, 1.0
+    for n in range(terms):
+        if n:
+            coefficient *= (a + n - 1) * (b + n - 1) / ((c + n - 1) * n)
+        value += coefficient * z**n
+    return value
 
-def main():
-    print("Hypergeometric function")
-    print("2F1(a,b;c;z)")
-    z=0.3; a,b,c=1.,1.,2.; series=sum(np.prod([a+k for k in range(n)])*np.prod([b+k for k in range(n)])/(np.prod([c+k for k in range(n)])*math.factorial(n))*z**n for n in range(12)); print('2F1 approximation:',series)
-
+def main() -> None:
+    value = hypergeometric_2f1(1.0, 1.0, 2.0, 0.3)
+    print("2F1(1,1;2;0.3):", value)
+    print("Closed form:", -math.log(0.7) / 0.3)
 
 if __name__ == "__main__":
     main()
-

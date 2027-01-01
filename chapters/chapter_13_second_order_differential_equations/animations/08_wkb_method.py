@@ -1,11 +1,9 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
+import numpy as np
+from manim import Axes, BLUE, Create, Scene, Text
 
 class WkbMethod(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("WKB method").scale(0.55).to_edge([0, 1, 0])
-        equation = Text("y~A(x) exp(i integral k dx)").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        axes = Axes(x_range=[0, 4], y_range=[-1.5, 1.5], x_length=7, y_length=3.5)
+        wave = axes.plot(lambda x: np.sin(2 * (x + 0.1)**1.5 / 3) / (x + 0.1)**0.25, color=BLUE)
+        self.play(Create(axes), Create(wave), Create(Text("WKB: changing phase and amplitude").scale(0.42).to_edge([0, 1, 0])))
         self.wait(2)
-

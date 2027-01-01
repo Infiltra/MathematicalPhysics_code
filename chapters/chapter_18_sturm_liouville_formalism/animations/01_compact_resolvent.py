@@ -1,11 +1,9 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
+import numpy as np
+from manim import Axes, BLUE, Create, Scene, Text
 
 class CompactResolvent(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Unbounded operators with compact resolvent").scale(0.55).to_edge([0, 1, 0])
-        equation = Text("(L-lambda I)^-1 compact").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        axes = Axes(x_range=[1, 10], y_range=[0, 1], x_length=7, y_length=3.5)
+        curve = axes.plot(lambda n: 1 / (1 + (np.pi * n) ** 2), color=BLUE)
+        self.play(Create(axes), Create(curve), Create(Text("resolvent singular values decay to zero").scale(0.42).to_edge([0, 1, 0])))
         self.wait(2)
-

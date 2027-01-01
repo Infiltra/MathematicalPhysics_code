@@ -1,14 +1,15 @@
-"""Executable demonstration: Abstract to integral and differential operators."""
-
+"""Compare a Green integral operator with its differential equation."""
 import numpy as np
 
+def green_operator(x: np.ndarray, u: np.ndarray) -> np.ndarray:
+    return np.trapezoid(np.minimum.outer(x, x) * u[None, :], x, axis=1)
 
-def main():
-    print("Abstract to integral and differential operators")
-    print("(Au)(x)=integral K(x,y)u(y)dy")
-    x=np.linspace(0,1,200); u=x; kernel=np.minimum.outer(x,x); result=np.trapezoid(kernel*u[None,:],x,axis=1); print('Integral operator output norm:',np.linalg.norm(result))
-
+def main() -> None:
+    x = np.linspace(0.0, 1.0, 1001)
+    result = green_operator(x, np.ones_like(x))
+    exact = x - x**2 / 2
+    print("Green operator K1 at x=1:", result[-1])
+    print("Maximum quadrature error:", np.max(abs(result - exact)))
 
 if __name__ == "__main__":
     main()
-

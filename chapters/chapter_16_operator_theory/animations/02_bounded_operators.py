@@ -1,11 +1,8 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
+from manim import Arrow, BLUE, Create, Line, Scene, Text, Write
 
 class BoundedOperators(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Bounded operators in Hilbert spaces").scale(0.55).to_edge([0, 1, 0])
-        equation = Text("||Au||<=C||u||").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        input_vector = Arrow([-2, -1, 0], [0, 1, 0], color=BLUE)
+        output_vector = Arrow([0, 1, 0], [2, 2, 0], color=BLUE)
+        self.play(Create(Line([-2, -1, 0], [2, 2, 0], color=BLUE)), Create(input_vector), Create(output_vector), Write(Text("||Au|| ≤ C||u||").scale(0.5).to_edge([0, 1, 0])))
         self.wait(2)
-

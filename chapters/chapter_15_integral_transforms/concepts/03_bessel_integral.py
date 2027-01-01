@@ -1,14 +1,13 @@
-"""Executable demonstration: Integral representation of Bessel functions."""
-
+"""Jacobi-Anger integral representation of J_n(z)."""
 import numpy as np
 
+def bessel_integral(order: int, z: float) -> float:
+    theta = np.linspace(0.0, np.pi, 200_001)
+    return float(np.trapezoid(np.cos(order * theta - z * np.sin(theta)), theta) / np.pi)
 
-def main():
-    print("Integral representation of Bessel functions")
-    print("J_n(z)=1/pi integral cos(n t-z sin t)dt")
-    t=np.linspace(0,np.pi,10001); value=np.trapezoid(np.cos(1*t-2*np.sin(t)),t)/np.pi; print('J_1(2) integral approximation:',value)
-
+def main() -> None:
+    print("J_1(2) from integral:", bessel_integral(1, 2.0))
+    print("J_0(0) from integral:", bessel_integral(0, 0.0))
 
 if __name__ == "__main__":
     main()
-

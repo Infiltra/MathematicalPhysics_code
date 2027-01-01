@@ -1,15 +1,13 @@
-"""Executable demonstration: Power-series solutions."""
-
+"""Power-series solution of y'=y and its truncation error."""
 import math
-import numpy as np
 
+def exp_series(x: float, terms: int) -> float:
+    return sum(x**n / math.factorial(n) for n in range(terms))
 
-def main():
-    print("Power-series solutions")
-    print("y=sum a_n x^n")
-    x=0.5; approximation=sum(x**n/math.factorial(n) for n in range(12)); print('Taylor approximation to exp(0.5):',approximation)
-
+def main() -> None:
+    value = exp_series(1.0, 12)
+    print("Sum of 12 Taylor terms for exp(1):", value)
+    print("Absolute error:", abs(value - math.e))
 
 if __name__ == "__main__":
     main()
-

@@ -1,14 +1,14 @@
-"""Executable demonstration: Unbounded operators with compact resolvent."""
-
+"""The Dirichlet Laplacian has a compact resolvent."""
 import numpy as np
 
+def dirichlet_eigenvalues(count: int) -> np.ndarray:
+    return (np.arange(1, count + 1) * np.pi) ** 2
 
-def main():
-    print("Unbounded operators with compact resolvent")
-    print("(L-lambda I)^-1 compact")
-    a=np.diag([1.,4.,9.]); print('Resolvent singular values:',1/np.diag(a))
-
+def main() -> None:
+    eigenvalues = dirichlet_eigenvalues(100)
+    values = 1 / (1 + eigenvalues)
+    print("First Dirichlet eigenvalues:", eigenvalues[:4])
+    print("100th resolvent singular value:", values[-1])
 
 if __name__ == "__main__":
     main()
-

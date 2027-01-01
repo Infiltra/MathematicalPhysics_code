@@ -1,11 +1,10 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
+import numpy as np
+from manim import Axes, BLUE, Create, GREEN, Scene, Text
 
 class SturmLiouvilleProperties(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Properties of Sturm-Liouville systems").scale(0.55).to_edge([0, 1, 0])
-        equation = Text("eigenfunctions are orthogonal").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        axes = Axes(x_range=[0, np.pi], y_range=[-1.2, 1.2], x_length=7, y_length=3.5)
+        first = axes.plot(lambda x: np.sin(x), color=BLUE)
+        second = axes.plot(lambda x: np.sin(2 * x), color=GREEN)
+        self.play(Create(axes), Create(first), Create(second), Create(Text("orthogonal modes under the weighted inner product").scale(0.38).to_edge([0, 1, 0])))
         self.wait(2)
-

@@ -1,14 +1,11 @@
-"""Executable demonstration: Fuchsian differential equations."""
-
+"""Indicial equation at the regular singular point x=0."""
 import numpy as np
 
+def indicial_roots(a: float, b: float) -> np.ndarray:
+    return np.roots([1.0, a - 1.0, b])
 
-def main():
-    print("Fuchsian differential equations")
-    print("regular singular point")
-    rho=np.roots([1,-1,-2]); print('Indicial roots:',rho)
-
+def main() -> None:
+    print("Indicial roots:", indicial_roots(0.0, -0.25))
 
 if __name__ == "__main__":
     main()
-

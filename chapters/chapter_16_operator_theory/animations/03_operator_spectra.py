@@ -1,11 +1,8 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
+from manim import Axes, Create, Dot, RED, Scene, Text
 
 class OperatorSpectra(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Spectra of linear operators").scale(0.55).to_edge([0, 1, 0])
-        equation = Text("sigma(A)={lambda: A-lambda I not invertible}").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        axes = Axes(x_range=[0, 4], y_range=[-1, 1], x_length=6, y_length=3)
+        dots = [Dot(axes.c2p(value, 0), color=RED) for value in (2, 3)]
+        self.play(Create(axes), *[Create(dot) for dot in dots], Create(Text("spectrum: values where the resolvent fails").scale(0.42).to_edge([0, 1, 0])))
         self.wait(2)
-

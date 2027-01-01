@@ -1,11 +1,11 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
+import math
+import numpy as np
+from manim import Axes, BLUE, Create, GREEN, Scene, Text
 
 class PowerSeriesSolutions(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Power-series solutions").scale(0.55).to_edge([0, 1, 0])
-        equation = Text("y=sum a_n x^n").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        axes = Axes(x_range=[0, 2], y_range=[0, 8], x_length=6, y_length=4)
+        exact = axes.plot(lambda x: np.exp(x), color=GREEN)
+        series = axes.plot(lambda x: sum(x**n / math.factorial(n) for n in range(6)), color=BLUE)
+        self.play(Create(axes), Create(exact), Create(series), Create(Text("Taylor series approaches exp(x)").scale(0.45).to_edge([0, 1, 0])))
         self.wait(2)
-

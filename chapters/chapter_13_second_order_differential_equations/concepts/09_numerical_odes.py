@@ -1,16 +1,16 @@
-"""Executable demonstration: Numerical solutions of ODEs."""
-
+"""Compare forward Euler with the exact solution of y'=y."""
 import numpy as np
 
+def euler_solution(step: float, final_time: float = 1.0) -> float:
+    y = 1.0
+    for _ in range(int(round(final_time / step))):
+        y += step * y
+    return y
 
-def main():
-    print("Numerical solutions of ODEs")
-    print("y_{n+1}=y_n+h f(x_n,y_n)")
-    h=0.01; y=1.; x=0.
-    for _ in range(100): y += h*y; x += h
-    print('Euler solution y(1):',y); print('Exact:',np.e)
-
+def main() -> None:
+    for step in (0.1, 0.01, 0.001):
+        value = euler_solution(step)
+        print(f"h={step:g}: y(1)={value:.8f}, error={abs(value - np.e):.3e}")
 
 if __name__ == "__main__":
     main()
-

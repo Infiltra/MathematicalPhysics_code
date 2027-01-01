@@ -1,11 +1,9 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
+import numpy as np
+from manim import Axes, BLUE, Create, Scene, Text
 
 class BesselIntegral(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Integral representation of Bessel functions").scale(0.55).to_edge([0, 1, 0])
-        equation = Text("J_n(z)=1/pi integral cos(n t-z sin t)dt").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        axes = Axes(x_range=[0, np.pi], y_range=[-1.2, 1.2], x_length=7, y_length=3.5)
+        integrand = axes.plot(lambda t: np.cos(t - 2 * np.sin(t)), color=BLUE)
+        self.play(Create(axes), Create(integrand), Create(Text("J₁(2) as an oscillatory integral").scale(0.42).to_edge([0, 1, 0])))
         self.wait(2)
-

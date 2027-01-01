@@ -1,11 +1,9 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
+import numpy as np
+from manim import Axes, BLUE, Create, MathTex, Scene, Text, Write
 
 class SecondOrderLinear(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Second-order linear ODEs").scale(0.55).to_edge([0, 1, 0])
-        equation = Text("y''+omega^2 y=0").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        axes = Axes(x_range=[0, 2 * np.pi], y_range=[-1.2, 1.2], x_length=7, y_length=3.5)
+        wave = axes.plot(lambda t: np.cos(2 * t), color=BLUE)
+        self.play(Create(axes), Create(wave), Write(MathTex(r"y''+\omega^2y=0")), Create(Text("constant energy").scale(0.4).to_edge([0, 1, 0])))
         self.wait(2)
-

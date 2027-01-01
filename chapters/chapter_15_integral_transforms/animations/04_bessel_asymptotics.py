@@ -1,11 +1,10 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
+import numpy as np
+from manim import Axes, BLUE, Create, GREEN, Scene, Text
 
 class BesselAsymptotics(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Asymptotic Bessel behavior").scale(0.55).to_edge([0, 1, 0])
-        equation = Text("J_n(z)~sqrt(2/(pi z)) cos(z-n pi/2-pi/4)").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        axes = Axes(x_range=[5, 50], y_range=[-0.5, 0.5], x_length=7, y_length=3.5)
+        exact = axes.plot(lambda z: np.sqrt(2 / (np.pi * z)) * np.cos(z - 3 * np.pi / 4), color=BLUE)
+        envelope = axes.plot(lambda z: np.sqrt(2 / (np.pi * z)), color=GREEN)
+        self.play(Create(axes), Create(exact), Create(envelope), Create(Text("oscillation with decaying envelope").scale(0.42).to_edge([0, 1, 0])))
         self.wait(2)
-
