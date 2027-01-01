@@ -41,6 +41,9 @@ MathematicalPhysics/
 ├── docs/           # Project notes, learning roadmap, and design decisions
 ├── scripts/        # Reproducible setup, rendering, and validation helpers
 ├── pyproject.toml  # Python project and tool configuration
+├── Makefile        # Common validation and test commands
+├── CONTRIBUTING.md # Contribution and concept-completion rules
+├── CITATION.cff    # Citation metadata
 └── README.md
 ```
 
@@ -97,15 +100,26 @@ Run the test suite:
 pytest
 ```
 
-Render a Manim scene after the first animation is added:
+Validate chapter coverage and compile all source files:
 
 ```bash
-manim -pql animations/example_scene.py ExampleScene
+make validate
+make compile
+```
+
+Render a Manim scene:
+
+```bash
+manim -pql chapters/chapter_01_vectors_and_transformations/animations/vector_addition.py VectorAddition
 ```
 
 ## Current status
 
 Chapters 0-30 are now represented as an executable computational companion: mathematical preliminaries, vectors and transformations, analysis, differential equations, operators, Green's functions, groups, tensors, geometry, Lie theory, and variational mechanics.
+
+See [`docs/roadmap.md`](docs/roadmap.md) for the distinction between structural coverage and the deeper mathematical implementation pass still required for the later chapters.
+
+See [`docs/chapter_progress.md`](docs/chapter_progress.md) for the current chapter coverage and maturity assessment.
 
 ## License
 

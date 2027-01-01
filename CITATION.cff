@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "Mathematical Physics Code"
+message: "If you use this project, please cite the repository and the source textbook."
+type: software
+authors:
+  - family-names: "Kumar"
+    given-names: "Aditya Arun"
+repository-code: "https://github.com/Infiltra/MathematicalPhysics_code"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-31
+references:
+  - type: book
+    authors:
+      - family-names: "Hassani"
+        given-names: "Sadri"
+    title: "Mathematical Physics: A Modern Introduction to Its Foundations"
+    year: 1999
+    publisher: "Springer-Verlag New York"
+    isbn: "0-387-98579-4"
+
