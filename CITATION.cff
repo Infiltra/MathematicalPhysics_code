@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 title: "Mathematical Physics Code"
-message: "If you use this project, please cite the repository and the source textbook."
+message: "If you use this project, cite the repository and acknowledge the source textbook."
 type: software
 authors:
   - family-names: "Kumar"
     given-names: "Aditya Arun"
 repository-code: "https://github.com/Infiltra/MathematicalPhysics_code"
-license: MIT
+license: "GPL-3.0-or-later AND CC-BY-NC-SA-4.0"
 version: 0.1.0
 date-released: 2026-12-31
 references:

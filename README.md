@@ -44,6 +44,11 @@ MathematicalPhysics/
 ├── Makefile        # Common validation and test commands
 ├── CONTRIBUTING.md # Contribution and concept-completion rules
 ├── CITATION.cff    # Citation metadata
+├── NOTICE          # Copyright and required attribution
+├── LICENSE-CODE    # GPL-3.0-or-later scope notice
+├── LICENSE-CONTENT # CC BY-NC-SA 4.0 scope notice
+├── DEPENDENCIES.md # Third-party dependency notices
+├── TRADEMARKS.md   # Project identity guidance
 └── README.md
 ```
 
@@ -121,7 +126,22 @@ See [`docs/roadmap.md`](docs/roadmap.md) for the distinction between structural 
 
 See [`docs/chapter_progress.md`](docs/chapter_progress.md) for the current chapter coverage and maturity assessment.
 
-## License
+## License and attribution
 
-The project’s original code and documentation will be released under the MIT License. The source book is copyrighted by its publisher and is not included in this repository.
+This repository uses a dual-license model:
+
+- Original Python source code is licensed under [GPL-3.0-or-later](LICENSE-CODE).
+- Documentation, notebooks, diagrams, and Manim animation content are licensed
+  under [CC BY-NC-SA 4.0](LICENSE-CONTENT).
+- Third-party dependencies remain under their own upstream licenses; see
+  [DEPENDENCIES.md](DEPENDENCIES.md).
+
+If you use this project in software, research, teaching material,
+presentations, or a derivative project, preserve the applicable notices and
+cite the repository using [CITATION.cff](CITATION.cff). See
+[docs/citation.md](docs/citation.md) and [docs/licensing.md](docs/licensing.md)
+for the recommended attribution.
+
+The source book is copyrighted by its publisher and is not licensed or
+redistributed by this repository.
 

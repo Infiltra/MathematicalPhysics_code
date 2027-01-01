@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Executable explanations, numerical experiments, and animations for mathematical physics."
 readme = "README.md"
 requires-python = ">=3.11"
-license = {text = "MIT"}
+license = {text = "GPL-3.0-or-later for source code; CC BY-NC-SA 4.0 for educational content"}
 authors = [
     {name = "Aditya Arun Kumar"}
 ]
