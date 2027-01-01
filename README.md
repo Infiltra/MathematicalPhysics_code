@@ -2,6 +2,12 @@
 
 An executable, visual companion to *Mathematical Physics: A Modern Introduction to Its Foundations* by Sadri Hassani.
 
+<p align="center">
+  <img src="assets/mathematical-physics-code-logo.png" alt="Mathematical Physics Code logo" width="420">
+</p>
+
+<p align="center"><em>Mathematical structure made executable, testable, and visual.</em></p>
+
 The objective of this project is to study the book chapter by chapter and translate its mathematical ideas into working Python code, numerical experiments, interactive visualizations, and carefully designed mathematical animations inspired by the clarity and visual intuition of 3Blue1Brown.
 
 ## Project goals
@@ -34,6 +40,7 @@ The book contains 31 numbered chapters, from Chapter 0 through Chapter 30, organ
 ```text
 MathematicalPhysics/
 ├── chapters/       # Chapter-by-chapter implementations and explanations
+├── assets/         # Project branding and visual assets
 ├── animations/     # Manim scenes and shared animation utilities
 ├── notebooks/      # Exploratory notebooks and worked computational examples
 ├── src/            # Reusable mathematical Python modules

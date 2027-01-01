@@ -12,6 +12,9 @@ dist/
 # Manim output
 media/
 
+# Image-generation scratch output; commit curated assets from assets/ only
+generated_images/
+
 # Local editor and OS files
 .vscode/
 .idea/
