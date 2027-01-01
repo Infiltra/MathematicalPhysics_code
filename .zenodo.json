@@ -1,0 +1,26 @@
+{
+  "title": "Mathematical Physics Code",
+  "description": "Executable explanations, numerical experiments, and mathematical animations accompanying a study of mathematical physics.",
+  "creators": [
+    {
+      "name": "Kumar, Aditya Arun"
+    }
+  ],
+  "keywords": [
+    "mathematical physics",
+    "functional analysis",
+    "differential equations",
+    "Green functions",
+    "Lie groups",
+    "differential geometry",
+    "Manim"
+  ],
+  "license": "GPL-3.0-or-later",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Infiltra/MathematicalPhysics_code",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

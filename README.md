@@ -18,6 +18,8 @@ The objective of this project is to study the book chapter by chapter and transl
 - Validate numerical implementations with automated tests.
 - Keep the code reproducible, readable, and useful for self-study.
 - Connect topics across chapters instead of treating them as isolated formulas.
+- Build capstone studies that connect spectral methods, Green functions, geometry, and variational physics.
+- Provide exercises, interactive parameter labs, convergence studies, and a citable scholarly release.
 
 ## Book coverage
 
@@ -40,6 +42,10 @@ The book contains 31 numbered chapters, from Chapter 0 through Chapter 30, organ
 ```text
 MathematicalPhysics/
 ├── chapters/       # Chapter-by-chapter implementations and explanations
+├── capstones/      # Multi-chapter physical and mathematical studies
+├── exercises/      # Problems, hints, and solution targets
+├── interactive/    # Optional parameter-exploration labs
+├── gallery/        # Curated results and rendered-output index
 ├── assets/         # Project branding and visual assets
 ├── animations/     # Manim scenes and shared animation utilities
 ├── notebooks/      # Exploratory notebooks and worked computational examples
@@ -132,6 +138,18 @@ Chapters 0-30 are now represented as an executable computational companion: math
 See [`docs/roadmap.md`](docs/roadmap.md) for the distinction between structural coverage and the deeper mathematical implementation pass still required for the later chapters.
 
 See [`docs/chapter_progress.md`](docs/chapter_progress.md) for the current chapter coverage and maturity assessment.
+
+## Research and learning extensions
+
+The project is designed as a study artifact rather than a collection of
+isolated scripts. Start with the [notation and theorem index](docs/notation_and_theorem_index.md),
+then explore the [chapter dependency graph](docs/chapter_dependency_graph.md),
+the [exercise tracks](exercises/README.md), and the [capstone studies](capstones/README.md).
+
+The [interactive parameter lab](interactive/README.md),
+[convergence study](scripts/convergence_study.py), and
+[results gallery](gallery/README.md) connect the equations to experiments and
+visual intuition.
 
 ## License and attribution
 

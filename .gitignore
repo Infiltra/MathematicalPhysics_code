@@ -12,6 +12,10 @@ dist/
 # Manim output
 media/
 
+# Reproducible study outputs (generate locally; commit curated figures only)
+convergence_study.png
+wave_equation_capstone.png
+
 # Image-generation scratch output; commit curated assets from assets/ only
 generated_images/
 
