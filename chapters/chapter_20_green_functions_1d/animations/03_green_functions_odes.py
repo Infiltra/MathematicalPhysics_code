@@ -1,11 +1,9 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
-
+import numpy as np
+from manim import Axes, BLUE, Create, GREEN, Scene, Text
 class GreenFunctionsOdes(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Green functions for ODEs").scale(0.55).to_edge([0, 1, 0])
-        equation = Text("y(x)=integral G(x,xi)f(xi)dxi").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        axes = Axes(x_range=[0, 1], y_range=[0, 0.15], x_length=7, y_length=3.5)
+        solution = axes.plot(lambda x: x * (1 - x) / 2, color=GREEN)
+        source = axes.plot(lambda x: 0.5, color=BLUE)
+        self.play(Create(axes), Create(solution), Create(source), Create(Text("y=G*f solves -y''=f").scale(0.45).to_edge([0, 1, 0])))
         self.wait(2)
-

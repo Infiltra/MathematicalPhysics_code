@@ -1,11 +1,8 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
-
+from manim import Circle, Create, Dot, Rotate, Scene, Text
 class GroupAction(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Group action").scale(0.48).to_edge([0, 1, 0])
-        equation = Text("g.x").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        point = Dot([2, 0, 0])
+        circle = Circle(radius=2)
+        self.play(Create(circle), Create(point), Create(Text("C₄ acts on square vertices").scale(0.45).to_edge([0, 1, 0])))
+        self.play(Rotate(point, angle=1.5708, about_point=[0, 0, 0]))
         self.wait(2)
-

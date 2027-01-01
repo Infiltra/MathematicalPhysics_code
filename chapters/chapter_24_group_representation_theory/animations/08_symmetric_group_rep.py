@@ -1,11 +1,7 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
-
+from manim import Create, Dot, Scene, Text
 class SymmetricGroupRep(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Representations of the symmetric group").scale(0.48).to_edge([0, 1, 0])
-        equation = Text("S_n action").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        dots = [Dot([-2 + i * 2, 0, 0]) for i in range(3)]
+        self.play(*[Create(dot) for dot in dots], Create(Text("permutation representation of S₃").scale(0.45).to_edge([0, 1, 0])))
+        self.play(dots[0].animate.move_to(dots[1].get_center()), dots[1].animate.move_to(dots[0].get_center()))
         self.wait(2)
-

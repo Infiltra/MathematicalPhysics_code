@@ -1,16 +1,13 @@
-"""Executable demonstration: Definitions and examples."""
-
+"""The standard two-dimensional representation of C4."""
 import numpy as np
 
+def rotation(k):
+    angle = k * np.pi / 2
+    return np.array([[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]])
 
 def main():
-    print("Definitions and examples")
-    print("rho(g h)=rho(g)rho(h)")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    defect = np.linalg.norm(rotation(1) @ rotation(3) - rotation(0))
+    print("Representation law defect rho(1)rho(3)-rho(0):", defect)
 
 if __name__ == "__main__":
     main()
-

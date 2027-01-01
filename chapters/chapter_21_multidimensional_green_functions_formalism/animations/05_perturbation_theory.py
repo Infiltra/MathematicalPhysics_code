@@ -1,11 +1,9 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
-
+import numpy as np
+from manim import Axes, BLUE, Create, GREEN, Scene, Text
 class PerturbationTheory(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Perturbation theory").scale(0.48).to_edge([0, 1, 0])
-        equation = Text("L=L0+epsilon L1").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        axes = Axes(x_range=[0, 1], y_range=[0, 3], x_length=6, y_length=4)
+        base = axes.plot(lambda e: 1 + 0 * e, color=BLUE)
+        shift = axes.plot(lambda e: 1 + 0.5 * e, color=GREEN)
+        self.play(Create(axes), Create(base), Create(shift), Create(Text("lambda(epsilon)=lambda₀+epsilon lambda₁").scale(0.38).to_edge([0, 1, 0])))
         self.wait(2)
-

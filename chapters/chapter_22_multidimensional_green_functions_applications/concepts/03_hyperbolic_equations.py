@@ -1,16 +1,14 @@
-"""Executable demonstration: Hyperbolic equations."""
-
+"""Traveling-wave solutions of the one-dimensional wave equation."""
 import numpy as np
 
+def traveling_wave(x, t, speed=2.0):
+    return np.sin(x - speed * t)
 
 def main():
-    print("Hyperbolic equations")
-    print("u_tt=c2 nabla2 u")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    x = np.linspace(0, 2 * np.pi, 1000)
+    shift = traveling_wave(x, 0.5)
+    print("Wave amplitude range:", shift.min(), shift.max())
+    print("Wave speed:", 2.0)
 
 if __name__ == "__main__":
     main()
-

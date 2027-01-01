@@ -1,16 +1,17 @@
-"""Executable demonstration: Representations of the symmetric group."""
-
+"""The permutation representation of S3 on R3 splits into trivial and standard parts."""
 import numpy as np
 
+def permutation_matrix(permutation):
+    matrix = np.zeros((3, 3))
+    for i, j in enumerate(permutation):
+        matrix[j, i] = 1
+    return matrix
 
 def main():
-    print("Representations of the symmetric group")
-    print("S_n action")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    matrix = permutation_matrix((1, 2, 0))
+    invariant = np.array([1.0, 1.0, 1.0])
+    print("Permutation matrix:\n", matrix)
+    print("Invariant-vector residual:", np.linalg.norm(matrix @ invariant - invariant))
 
 if __name__ == "__main__":
     main()
-

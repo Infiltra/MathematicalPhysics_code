@@ -1,11 +1,8 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
-
+import numpy as np
+from manim import Axes, BLUE, Create, Scene, Text
 class ParabolicEquations(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Parabolic equations").scale(0.48).to_edge([0, 1, 0])
-        equation = Text("u_t=k nabla2 u").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        axes = Axes(x_range=[0, 2], y_range=[0, 1], x_length=6, y_length=4)
+        curve = axes.plot(lambda t: np.exp(-t), color=BLUE)
+        self.play(Create(axes), Create(curve), Create(Text("heat mode decays as exp(-k²t)").scale(0.45).to_edge([0, 1, 0])))
         self.wait(2)
-

@@ -1,11 +1,7 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
-
+import numpy as np
+from manim import BLUE, Create, Dot, Line, Scene, Text
 class Groups(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Groups").scale(0.48).to_edge([0, 1, 0])
-        equation = Text("g h in G").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        points = [Dot([np.cos(k * np.pi / 2), np.sin(k * np.pi / 2), 0], color=BLUE) for k in range(4)]
+        self.play(*[Create(point) for point in points], Create(Line(points[0].get_center(), points[1].get_center())), Create(Text("rotations of a square form C₄").scale(0.45).to_edge([0, 1, 0])))
         self.wait(2)
-

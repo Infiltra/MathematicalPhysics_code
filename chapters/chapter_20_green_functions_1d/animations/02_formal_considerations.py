@@ -1,11 +1,6 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
-
+from manim import Arrow, BLUE, Create, Scene, Text, Write
 class FormalConsiderations(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Formal considerations").scale(0.55).to_edge([0, 1, 0])
-        equation = Text("G=L^-1").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        arrow = Arrow([-3, 0, 0], [3, 0, 0], color=BLUE)
+        self.play(Create(arrow), Write(Text("L⁻¹ = G").scale(0.7).to_edge([0, 1, 0])))
         self.wait(2)
-

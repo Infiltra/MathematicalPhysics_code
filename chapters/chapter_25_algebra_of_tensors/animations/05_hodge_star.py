@@ -1,11 +1,6 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
-
+from manim import Create, Line, Scene, Text
 class HodgeStar(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("The Hodge star operator").scale(0.48).to_edge([0, 1, 0])
-        equation = Text("star star omega").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        lines = [Line([-1, 0, 0], [1, 0, 0]), Line([0, -1, 0], [0, 1, 0])]
+        self.play(*[Create(line) for line in lines], Create(Text("star maps 1-forms to oriented 2-forms").scale(0.42).to_edge([0, 1, 0])))
         self.wait(2)
-

@@ -1,16 +1,12 @@
-"""Executable demonstration: Multilinear mappings."""
-
+"""A bilinear map represented by a rank-three tensor."""
 import numpy as np
 
+def bilinear(tensor, vector, covector):
+    return np.einsum('ijk,j,k->i', tensor, vector, covector)
 
 def main():
-    print("Multilinear mappings")
-    print("T(v,w)")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    tensor = np.arange(8.0).reshape(2, 2, 2)
+    print("T(v,w)=", bilinear(tensor, np.array([1., 2.]), np.array([3., 4.])))
 
 if __name__ == "__main__":
     main()
-

@@ -1,16 +1,12 @@
-"""Executable demonstration: Integral equations and Green functions."""
-
+"""Green operator solution of a discrete inhomogeneous equation."""
 import numpy as np
 
-
 def main():
-    print("Integral equations and Green functions")
-    print("u=G*f")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    operator = np.diag(2 * np.ones(5)) + np.diag(-np.ones(4), 1) + np.diag(-np.ones(4), -1)
+    forcing = np.array([0, 1, 2, 1, 0.], dtype=float)
+    solution = np.linalg.solve(operator, forcing)
+    print("Solution Gf:", solution)
+    print("Residual:", np.linalg.norm(operator @ solution - forcing))
 
 if __name__ == "__main__":
     main()
-

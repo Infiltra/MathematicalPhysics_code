@@ -1,16 +1,13 @@
-"""Executable demonstration: Symmetries of tensors."""
-
+"""Symmetric and antisymmetric projections of a rank-two tensor."""
 import numpy as np
 
-
 def main():
-    print("Symmetries of tensors")
-    print("T_ij=T_ji")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    tensor = np.array([[1., 2.], [3., 4.]])
+    symmetric = (tensor + tensor.T) / 2
+    antisymmetric = (tensor - tensor.T) / 2
+    print("Symmetric part:\n", symmetric)
+    print("Antisymmetric part:\n", antisymmetric)
+    print("Reconstruction error:", np.linalg.norm(symmetric + antisymmetric - tensor))
 
 if __name__ == "__main__":
     main()
-

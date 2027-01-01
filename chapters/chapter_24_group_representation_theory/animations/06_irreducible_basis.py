@@ -1,11 +1,8 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
-
+import numpy as np
+from manim import Axes, BLUE, Create, Scene, Text
 class IrreducibleBasis(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Irreducible basis functions").scale(0.48).to_edge([0, 1, 0])
-        equation = Text("V=oplus V_i").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        axes = Axes(x_range=[0, 2 * np.pi], y_range=[-1, 1], x_length=7, y_length=3.5)
+        mode = axes.plot(lambda x: np.cos(x), color=BLUE)
+        self.play(Create(axes), Create(mode), Create(Text("Fourier modes are irreducible C₃ components").scale(0.4).to_edge([0, 1, 0])))
         self.wait(2)
-

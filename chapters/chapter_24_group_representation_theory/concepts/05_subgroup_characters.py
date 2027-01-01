@@ -1,16 +1,9 @@
-"""Executable demonstration: Characters of a subgroup."""
-
-import numpy as np
-
-
+"""Restrict C4 characters to its order-two subgroup."""
 def main():
-    print("Characters of a subgroup")
-    print("chi restricted")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    character_c4 = [2, 0, -2, 0]
+    restricted = [character_c4[0], character_c4[2]]
+    print("C4 character:", character_c4)
+    print("Restriction to H={e,r^2}:", restricted)
 
 if __name__ == "__main__":
     main()
-

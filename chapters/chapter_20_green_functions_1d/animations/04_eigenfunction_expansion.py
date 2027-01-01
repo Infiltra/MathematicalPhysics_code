@@ -1,11 +1,8 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
-
+import numpy as np
+from manim import Axes, BLUE, Create, Scene, Text
 class EigenfunctionExpansion(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Eigenfunction expansion of Green functions").scale(0.55).to_edge([0, 1, 0])
-        equation = Text("G=sum phi_n(x)phi_n(xi)/lambda_n").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        axes = Axes(x_range=[0, np.pi], y_range=[0, 0.6], x_length=7, y_length=3.5)
+        curve = axes.plot(lambda x: sum(2 / np.pi * np.sin(n * x) * np.sin(n) / n**2 for n in range(1, 16)), color=BLUE)
+        self.play(Create(axes), Create(curve), Create(Text("Green function from sine modes").scale(0.45).to_edge([0, 1, 0])))
         self.wait(2)
-

@@ -1,16 +1,12 @@
-"""Executable demonstration: Tensor product of representations."""
-
+"""Tensor products multiply representation dimensions and characters."""
 import numpy as np
 
-
 def main():
-    print("Tensor product of representations")
-    print("rho tensor sigma")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    rho = np.diag([1.0, -1.0])
+    sigma = np.array([[0.0, -1.0], [1.0, 0.0]])
+    product = np.kron(rho, sigma)
+    print("Tensor-product dimension:", product.shape)
+    print("Character product:", np.trace(rho) * np.trace(sigma), np.trace(product))
 
 if __name__ == "__main__":
     main()
-

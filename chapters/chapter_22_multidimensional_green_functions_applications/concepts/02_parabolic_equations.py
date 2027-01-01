@@ -1,16 +1,13 @@
-"""Executable demonstration: Parabolic equations."""
-
+"""Heat-equation mode decay: u_t = k u_xx."""
 import numpy as np
 
+def mode_amplitude(time, wavenumber=1, diffusivity=1):
+    return np.exp(-diffusivity * wavenumber**2 * time)
 
 def main():
-    print("Parabolic equations")
-    print("u_t=k nabla2 u")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    times = np.linspace(0, 2, 101)
+    print("Initial/final amplitude:", mode_amplitude(times[0]), mode_amplitude(times[-1]))
+    print("Decay factor at t=1:", mode_amplitude(1.0))
 
 if __name__ == "__main__":
     main()
-

@@ -1,16 +1,15 @@
-"""Executable demonstration: Multidimensional Green functions and delta functions."""
-
+"""A normalized two-dimensional Gaussian approaches a delta distribution."""
 import numpy as np
 
+def gaussian_delta(x, y, sigma):
+    return np.exp(-(x*x + y*y) / (2 * sigma*sigma)) / (2 * np.pi * sigma*sigma)
 
 def main():
-    print("Multidimensional Green functions and delta functions")
-    print("nabla^2 G=delta")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    grid = np.linspace(-4, 4, 801)
+    x, y = np.meshgrid(grid, grid)
+    density = gaussian_delta(x, y, 0.25)
+    print("Approximate delta mass:", np.trapezoid(np.trapezoid(density, grid, axis=1), grid))
+    print("Peak:", density.max())
 
 if __name__ == "__main__":
     main()
-

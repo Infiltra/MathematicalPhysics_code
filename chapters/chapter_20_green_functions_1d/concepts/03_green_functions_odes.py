@@ -1,14 +1,18 @@
-"""Executable demonstration: Green functions for ODEs."""
-
+"""Convolve a one-dimensional Green kernel with a forcing function."""
 import numpy as np
 
+def green(x, xi):
+    return np.minimum(x, xi) * (1 - np.maximum(x, xi))
+
+def solve_forcing(x):
+    kernel = green(x[:, None], x[None, :])
+    return np.trapezoid(kernel * np.ones_like(x)[None, :], x, axis=1)
 
 def main():
-    print("Green functions for ODEs")
-    print("y(x)=integral G(x,xi)f(xi)dxi")
-    x=np.linspace(0,1,1001); xi=0.4; g=np.minimum.outer(x,xi)*(1-np.maximum.outer(x,xi)); print('Kernel shape:',g.shape)
-
+    x = np.linspace(0, 1, 1001)
+    solution = solve_forcing(x)
+    exact = x * (1 - x) / 2
+    print("Maximum error for -y''=1:", np.max(abs(solution - exact)))
 
 if __name__ == "__main__":
     main()
-

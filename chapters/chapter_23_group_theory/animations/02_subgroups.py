@@ -1,11 +1,7 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
-
+from manim import BLUE, Create, Dot, Line, Scene, Text
 class Subgroups(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Subgroups").scale(0.48).to_edge([0, 1, 0])
-        equation = Text("H subset G").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        outer = [Dot([1.5 * __import__('math').cos(k * __import__('math').pi / 2), 1.5 * __import__('math').sin(k * __import__('math').pi / 2), 0], color=BLUE) for k in range(4)]
+        inner = [Dot([0.75 * __import__('math').cos(k * __import__('math').pi), 0.75 * __import__('math').sin(k * __import__('math').pi), 0], color='#ff0000') for k in range(2)]
+        self.play(*[Create(dot) for dot in outer + inner], Create(Text("H={e,r²} is a subgroup of C₄").scale(0.45).to_edge([0, 1, 0])))
         self.wait(2)
-

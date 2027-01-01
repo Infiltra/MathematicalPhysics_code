@@ -1,16 +1,13 @@
-"""Executable demonstration: Subgroups."""
-
-import numpy as np
-
+"""The even rotations form a subgroup of C4."""
+def compose(a, b, order=4):
+    return (a + b) % order
 
 def main():
-    print("Subgroups")
-    print("H subset G")
-    x = np.linspace(0, 1, 1000)
-    signal = np.sin(2 * np.pi * x)
-    print("Sample norm:", np.linalg.norm(signal))
-
+    subgroup = {0, 2}
+    closed = all(compose(a, b) in subgroup for a in subgroup for b in subgroup)
+    inverses = all((-a) % 4 in subgroup for a in subgroup)
+    print("H={0,2} closed:", closed)
+    print("H contains inverses:", inverses)
 
 if __name__ == "__main__":
     main()
-

@@ -1,11 +1,9 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
-
+import numpy as np
+from manim import Axes, BLUE, Create, GREEN, Scene, Text
 class CartesianSeparation(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Separation in Cartesian coordinates").scale(0.55).to_edge([0, 1, 0])
-        equation = Text("u(x,y)=X(x)Y(y)").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        axes = Axes(x_range=[0, 1], y_range=[0, 4], x_length=6, y_length=4)
+        x_factor = axes.plot(lambda x: np.sin(np.pi * x), color=BLUE)
+        y_factor = axes.plot(lambda x: np.sinh(np.pi * x), color=GREEN)
+        self.play(Create(axes), Create(x_factor), Create(y_factor), Create(Text("u(x,y)=X(x)Y(y)").scale(0.5).to_edge([0, 1, 0])))
         self.wait(2)
-
