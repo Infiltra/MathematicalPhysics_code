@@ -1,11 +1,10 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
+from manim import BLUE, GREEN, Create, MathTex, Axes, Scene
 
 class SteepestDescent(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Method of steepest descent").scale(0.55).to_edge([0, 1, 0])
-        equation = Text("integral exp(-lambda phi(x))").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        axes = Axes(x_range=[-3, 3], y_range=[0, 5, 1], axis_config={"include_numbers": True})
+        broad = axes.plot(lambda x: 2.5*__import__('math').exp(-x*x), x_range=[-2.5, 2.5], color=BLUE)
+        narrow = axes.plot(lambda x: 4*__import__('math').exp(-5*x*x), x_range=[-2.5, 2.5], color=GREEN)
+        self.play(Create(axes), Create(broad), Create(narrow), Create(MathTex(r"e^{-\\lambda\\phi(x)}")))
         self.wait(2)
 

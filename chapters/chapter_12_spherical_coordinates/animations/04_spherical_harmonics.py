@@ -1,11 +1,10 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
+from manim import BLUE, GREEN, Create, MathTex, Axes, Scene
 
 class SphericalHarmonics(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Spherical harmonics").scale(0.55).to_edge([0, 1, 0])
-        equation = Text("Y_lm(theta,phi)").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        axes = Axes(x_range=[-3.2, 3.2], y_range=[-1.2, 1.2], axis_config={"include_numbers": True})
+        y10 = axes.plot(lambda t: __import__('math').cos(t), x_range=[-3.1, 3.1], color=BLUE)
+        y11 = axes.plot(lambda t: __import__('math').sin(t), x_range=[-3.1, 3.1], color=GREEN)
+        self.play(Create(axes), Create(y10), Create(y11), Create(MathTex(r"\\langle Y_{10},Y_{11}\\rangle=0")))
         self.wait(2)
 

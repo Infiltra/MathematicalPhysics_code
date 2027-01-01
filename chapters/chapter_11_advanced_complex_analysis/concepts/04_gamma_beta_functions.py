@@ -1,13 +1,16 @@
-"""Executable demonstration: Gamma and Beta functions."""
-
+"""Verify the Gamma-Beta identity numerically."""
+import math
 import numpy as np
 
+def beta_integral(x, y):
+    t = np.linspace(0, 1, 100_001)
+    return np.trapezoid(t**(x-1) * (1-t)**(y-1), t)
 
 def main():
-    print("Gamma and Beta functions")
-    print("B(x,y)=Gamma(x)Gamma(y)/Gamma(x+y)")
-    import math; x,y=2.5,3.0; print('Gamma(x):', math.gamma(x)); print('Beta(x,y):', math.gamma(x)*math.gamma(y)/math.gamma(x+y))
-
+    x, y = 2.5, 3.0
+    identity = math.gamma(x) * math.gamma(y) / math.gamma(x+y)
+    numerical = beta_integral(x, y)
+    print("Integral:", numerical, "identity:", identity, "error:", abs(numerical-identity))
 
 if __name__ == "__main__":
     main()

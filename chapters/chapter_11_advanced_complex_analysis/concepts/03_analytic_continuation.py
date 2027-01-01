@@ -1,13 +1,14 @@
-"""Executable demonstration: Analytic continuation."""
-
-import numpy as np
-
+"""Compare a power series with its analytic continuation."""
+def geometric_partial(z, terms):
+    return sum(z**n for n in range(terms))
 
 def main():
-    print("Analytic continuation")
-    print("f(z)=sum z^n")
-    z=0.8; partial=sum(z**n for n in range(20)); print('Geometric continuation:', 1/(1-z)); print('Partial sum:', partial)
-
+    z = 0.8
+    exact = 1 / (1 - z)
+    partial = geometric_partial(z, 30)
+    print("Partial series:", partial)
+    print("Continuation:", exact)
+    print("Error:", abs(partial - exact))
 
 if __name__ == "__main__":
     main()

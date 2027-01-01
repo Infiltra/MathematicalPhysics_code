@@ -1,13 +1,12 @@
-"""Executable demonstration: Eigenvalues of L^2."""
-
+"""Generate angular-momentum eigenvalues l(l+1)."""
 import numpy as np
 
+def eigenvalues(max_l):
+    return np.array([l*(l+1) for l in range(max_l+1)])
 
 def main():
-    print("Eigenvalues of L^2")
-    print("L^2 Y_lm=l(l+1)Y_lm")
-    for l in range(4): print(l, l*(l+1))
-
+    print("Eigenvalues:", eigenvalues(6))
+    print("Degeneracies:", [2*l+1 for l in range(7)])
 
 if __name__ == "__main__":
     main()

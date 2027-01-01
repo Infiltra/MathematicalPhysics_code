@@ -1,11 +1,9 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
+from manim import BLUE, RED, Circle, Create, Dot, MathTex, Scene
 
 class MeromorphicFunctions(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("Meromorphic functions").scale(0.55).to_edge([0, 1, 0])
-        equation = Text("f(z)=1/(z^2+1)").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        contour = Circle(radius=2, color=BLUE)
+        poles = [Dot([0, 1, 0], color=RED), Dot([0, -1, 0], color=RED)]
+        self.play(Create(contour), *[Create(p) for p in poles], Create(MathTex(r"f(z)=1/(z^2+1)")))
         self.wait(2)
 

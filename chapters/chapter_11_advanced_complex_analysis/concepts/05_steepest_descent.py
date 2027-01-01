@@ -1,13 +1,15 @@
-"""Executable demonstration: Method of steepest descent."""
-
+"""Illustrate the saddle-point approximation for a Gaussian integral."""
 import numpy as np
 
+def gaussian_integral(lam, points=200_001):
+    x = np.linspace(-4, 4, points)
+    return np.trapezoid(np.exp(-lam*x*x), x)
 
 def main():
-    print("Method of steepest descent")
-    print("integral exp(-lambda phi(x))")
-    x=np.linspace(-3,3,10000); value=np.trapezoid(np.exp(-5*x*x),x); print('Gaussian integral estimate:',value); print('Exact asymptotic scale:',np.sqrt(np.pi/5))
-
+    lam = 5.0
+    numerical = gaussian_integral(lam)
+    asymptotic = np.sqrt(np.pi/lam)
+    print("Numerical:", numerical, "saddle-point:", asymptotic, "error:", abs(numerical-asymptotic))
 
 if __name__ == "__main__":
     main()

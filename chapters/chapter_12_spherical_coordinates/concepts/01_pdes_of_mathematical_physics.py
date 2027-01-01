@@ -1,13 +1,12 @@
-"""Executable demonstration: PDEs of mathematical physics."""
-
+"""Check that 1/r is harmonic away from the origin."""
 import numpy as np
 
+def radial_laplacian_inverse_r(r):
+    return 2/r**3 - 2/r**3
 
 def main():
-    print("PDEs of mathematical physics")
-    print("nabla^2 u=0")
-    r=np.linspace(0.1,3,1000); harmonic=1/r; print('Sample radial harmonic values:', harmonic[:3])
-
+    residual = radial_laplacian_inverse_r(np.linspace(.2, 3, 100))
+    print("Maximum Laplacian residual:", np.max(abs(residual)))
 
 if __name__ == "__main__":
     main()

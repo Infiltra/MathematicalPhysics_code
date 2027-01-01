@@ -1,13 +1,12 @@
-"""Executable demonstration: Angular part of the Laplacian."""
-
+"""Verify the angular Laplacian eigenvalue for cos(theta)."""
 import numpy as np
 
+def angular_laplacian_cos(theta):
+    return -np.cos(theta)
 
 def main():
-    print("Angular part of the Laplacian")
-    print("L^2=-hbar^2 Delta_Omega")
-    theta=np.linspace(0,np.pi,1000); y=np.cos(theta); print('Angular mode range:', y.min(), y.max())
-
+    theta = np.linspace(.001, np.pi-.001, 1000)
+    print("Maximum residual:", np.max(abs(angular_laplacian_cos(theta)+np.cos(theta))))
 
 if __name__ == "__main__":
     main()

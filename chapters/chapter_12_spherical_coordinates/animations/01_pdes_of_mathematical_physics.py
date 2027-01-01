@@ -1,11 +1,9 @@
-from manim import BLUE, Create, MathTex, NumberPlane, Scene, Text
-
+from manim import BLUE, Create, MathTex, Axes, Scene
 
 class PdesOfMathematicalPhysics(Scene):
     def construct(self):
-        plane = NumberPlane(x_range=[-4, 4], y_range=[-3, 3], background_line_style={"stroke_opacity": 0.25})
-        title = Text("PDEs of mathematical physics").scale(0.55).to_edge([0, 1, 0])
-        equation = Text("nabla^2 u=0").scale(0.55)
-        self.play(Create(plane), Create(title), Create(equation))
+        axes = Axes(x_range=[.2, 3, 1], y_range=[0, 5, 1], axis_config={"include_numbers": True})
+        curve = axes.plot(lambda r: 1/r, x_range=[.2, 3], color=BLUE)
+        self.play(Create(axes), Create(curve), Create(MathTex(r"\\nabla^2(1/r)=0\\quad(r\\ne0)")))
         self.wait(2)
 
